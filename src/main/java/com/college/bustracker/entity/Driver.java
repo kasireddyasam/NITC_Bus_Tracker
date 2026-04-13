@@ -18,17 +18,42 @@ public class Driver {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "phone_number", nullable = false, unique = true, length = 15)
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(unique = true, length = 150)
+    private String email;
+
+    @Column(nullable = false, unique = true, length = 15, name = "phone_number")
     private String phoneNumber;
 
-    @Column(length = 100)
-    private String name;
+    @Column(length = 15, name = "alternate_phone")
+    private String alternatePhone;
+
+    @Column(nullable = false, length = 255)
+    private String pin;
+
+    @Column(name = "is_active")
+    private Boolean isActive;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
+        if (isActive == null) {
+            isActive = true;
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
     }
 }

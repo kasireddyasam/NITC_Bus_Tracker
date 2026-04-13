@@ -4,6 +4,11 @@
  !**/src/main/**/target/
  !**/src/test/**/target/
 
+ # Compiled classes and archives
+ *.class
+ *.jar
+ *.war
+
  # Application Properties (Environment specific)
  application.properties
  application-dev.properties

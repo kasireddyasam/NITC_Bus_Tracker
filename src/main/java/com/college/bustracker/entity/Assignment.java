@@ -26,19 +26,28 @@ public class Assignment {
     @JoinColumn(name = "driver_id", nullable = false)
     private Driver driver;
 
-    @Column(name = "started_at", nullable = false)
+    @Column(name = "is_active")
+    private Boolean isActive;
+
+    @Column(name = "passenger_count")
+    private Integer passengerCount;
+
+    @Column(name = "started_at")
     private LocalDateTime startedAt;
 
     @Column(name = "ended_at")
     private LocalDateTime endedAt;
 
-    @Column(name = "is_active")
-    private Boolean isActive = true;
-
     @PrePersist
     protected void onCreate() {
         if (startedAt == null) {
             startedAt = LocalDateTime.now();
+        }
+        if (isActive == null) {
+            isActive = true;
+        }
+        if (passengerCount == null) {
+            passengerCount = 0;
         }
     }
 }
